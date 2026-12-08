@@ -3,6 +3,8 @@ module.exports = {
         {
             "appearances": [
                 {
+                    "hearingId": "hearing-001",
+
                     "court-case-ref": "T20252391",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
@@ -16,12 +18,34 @@ module.exports = {
                     "warrant-date-month": "07",
                     "warrant-date-year": "2025",
                     "court-name": "Leeds Magistrates’ Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-001",
+                            "documentType": "Remand warrant",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2025-07-02T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-002",
+                            "documentType": "Prison court register",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2025-07-02T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "20",
                             "offence-start-date-month": "06",
                             "offence-start-date-year": "2025",
-                            "offence-code": [ "TH68001" ],
+                            "offence-code": ["TH68001"],
                             "offence-name": "TH68001 - Theft from a shop",
                             "outcome": "Remanded in custody",
                             "status": ""
@@ -30,14 +54,17 @@ module.exports = {
                             "offence-start-date-day": "22",
                             "offence-start-date-month": "06",
                             "offence-start-date-year": "2025",
-                            "offence-code": [ "CD71001" ],
+                            "offence-code": ["CD71001"],
                             "offence-name": "CD71001 - Criminal damage to property under £5,000",
                             "outcome": "Remanded in custody",
                             "status": ""
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-002",
+
                     "court-case-ref": "T20252391",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remand in custody",
@@ -51,12 +78,34 @@ module.exports = {
                     "next-court-date-month": "07",
                     "next-court-date-year": "2025",
                     "next-court-name": "Leeds Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-003",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2025-07-16T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-004",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2025-07-16T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "20",
                             "offence-start-date-month": "06",
                             "offence-start-date-year": "2025",
-                            "offence-code": [ "TH68001" ],
+                            "offence-code": ["TH68001"],
                             "offence-name": "TH68001 - Theft from a shop",
                             "outcome": "Remanded in custody"
                         },
@@ -64,7 +113,7 @@ module.exports = {
                             "offence-start-date-day": "22",
                             "offence-start-date-month": "06",
                             "offence-start-date-year": "2025",
-                            "offence-code": [ "CD71001" ],
+                            "offence-code": ["CD71001"],
                             "offence-name": "CD71001 - Criminal damage to property under £5,000",
                             "outcome": "Remanded in custody"
                         },
@@ -72,7 +121,7 @@ module.exports = {
                             "offence-start-date-day": "11",
                             "offence-start-date-month": "05",
                             "offence-start-date-year": "2025",
-                            "offence-code": [ "MD71002" ],
+                            "offence-code": ["MD71002"],
                             "offence-name": "MD71002 - Possession of a controlled drug – Class B – Cannabis",
                             "outcome": "Remand in custody"
                         },
@@ -80,7 +129,7 @@ module.exports = {
                             "offence-start-date-day": "12",
                             "offence-start-date-month": "05",
                             "offence-start-date-year": "2025",
-                            "offence-code": [ "MD71002" ],
+                            "offence-code": ["MD71002"],
                             "offence-name": "MD71002 - Possession of a controlled drug – Class B – Cannabis",
                             "outcome": "Remand in custody"
                         }
@@ -91,68 +140,90 @@ module.exports = {
         {
             appearances: [
                 {
+                    "hearingId": "hearing-003",
+                    "hidden": true,
+
                     "court-case-ref": "T20250103",
-                    "warrant-type": "Sentencing",
-                    "overall-case-outcome": "Imprisonment",
-                    "overall-conviction-date-day": "20",
-                    "overall-conviction-date-month": "03",
-                    "overall-conviction-date-year": "2025",
-                    "warrant-date-day": "20",
-                    "warrant-date-month": "03",
-                    "warrant-date-year": "2025",
+                    "warrant-type": "Remand",
+                    "overall-case-outcome": "Remanded in custody",
+
+                    "next-court-date-set": "Yes",
+                    "next-hearing-type": "Court appearance",
+
+                    "overall-conviction-date-day": "",
+                    "overall-conviction-date-month": "",
+                    "overall-conviction-date-year": "",
+
+                    "warrant-date-day": "29",
+                    "warrant-date-month": "10",
+                    "warrant-date-year": "2026",
+
                     "court-name": "Sheffield Crown Court",
-                    "overall-sentence-length-years": "6",
-                    "overall-sentence-length-months": "0",
-                    "overall-sentence-length-weeks": "0",
-                    "overall-sentence-length-days": "0",
-                    "total-sentence-length-years": "6",
-                    "total-sentence-length-months": "0",
-                    "total-sentence-length-weeks": "0",
-                    "total-sentence-length-days": "0",
-                    "sentences": [
+
+                    "next-court-date-day": "12",
+                    "next-court-date-month": "11",
+                    "next-court-date-year": "2026",
+                    "next-court-name": "Sheffield Crown Court",
+ 
+
+                    "documents": [
                         {
-                            "count-number": "1",
-                            "conviction-date-day": "20",
-                            "conviction-date-month": "03",
-                            "conviction-date-year": "2025",
-                            "offence-start-date-day": "01",
-                            "offence-start-date-month": "01",
-                            "offence-start-date-year": "2025",
-                            "offence-code": [ "AB06001" ],
-                            "offence-name": "AB06001 - Obstruct person acting in execution of the regulations",
-                            "outcome": "Imprisonment",
-                            "sentence-type": "SDS (Standard Determinate Sentence)",
-                            "sentence-length-years": "1",
-                            "sentence-length-months": "0",
-                            "sentence-length-weeks": "0",
-                            "sentence-length-days": "0",
-                            "consecutive-concurrent": "Forthwith"
+                            "documentId": "doc-005",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Common Platform",
+                            "dateAdded": "2025-03-21T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-103.pdf"
                         },
                         {
-                            "count-number": "2",
-                            "conviction-date-day": "20",
-                            "conviction-date-month": "03",
-                            "conviction-date-year": "2025",
+                            "documentId": "doc-006",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Common Platform",
+                            "dateAdded": "2025-03-21T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Evans_Remand_PCR_T20250103.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "01",
                             "offence-start-date-month": "01",
-                            "offence-start-date-year": "2025",
-                            "offence-code": [ "AB13001" ],
+                            "offence-start-date-year": "2026",
+                            "offence-end-date-day": "",
+                            "offence-end-date-month": "",
+                            "offence-end-date-year": "",
+                            "offence-code": ["AB06001"],
+                            "offence-name": "AB06001 - Obstruct person acting in execution of the regulations",
+                            "outcome": "Remanded in custody",
+                            "status": ""
+                        },
+                        {
+                            "offence-start-date-day": "01",
+                            "offence-start-date-month": "01",
+                            "offence-start-date-year": "2026",
+                            "offence-end-date-day": "",
+                            "offence-end-date-month": "",
+                            "offence-end-date-year": "",
+                            "offence-code": ["AB13001"],
                             "offence-name": "AB13001 - Fail to comply with an animal by-product requirement",
-                            "outcome": "Imprisonment",
-                            "sentence-type": "SDS (Standard Determinate Sentence)",
-                            "sentence-length-years": "5",
-                            "sentence-length-months": "0",
-                            "sentence-length-weeks": "0",
-                            "sentence-length-days": "0",
-                            "consecutive-concurrent": "Concurrent"
+                            "outcome": "Remanded in custody",
+                            "status": ""
                         }
-                    ]
+                    ],
+
+                    "sentences": []
                 }
+
             ]
         },
         {
             appearances: [
                 {
+                    "hearingId": "hearing-004",
+
                     "court-case-ref": "T20250102",
                     "warrant-type": "Sentencing",
                     "overall-case-outcome": "Imprisonment",
@@ -171,6 +242,28 @@ module.exports = {
                     "total-sentence-length-months": "0",
                     "total-sentence-length-weeks": "0",
                     "total-sentence-length-days": "0",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-007",
+                            "documentType": "Sentencing warrant",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2025-02-13T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/sentencing-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-008",
+                            "documentType": "Prison court register",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2025-02-13T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "sentences": [
                         {
                             "count-number": "1",
@@ -180,7 +273,7 @@ module.exports = {
                             "offence-start-date-day": "30",
                             "offence-start-date-month": "12",
                             "offence-start-date-year": "2024",
-                            "offence-code": [ "AB13002" ],
+                            "offence-code": ["AB13002"],
                             "offence-name": "AB13002 - Intentionally obstruct an authorised person",
                             "outcome": "Imprisonment",
                             "sentence-type": "SDS (Standard Determinate Sentence)",
@@ -198,7 +291,7 @@ module.exports = {
                             "offence-start-date-day": "30",
                             "offence-start-date-month": "12",
                             "offence-start-date-year": "2024",
-                            "offence-code": [ "AB13003" ],
+                            "offence-code": ["AB13003"],
                             "offence-name": "AB13003 - Fail to give to an authorised person information / assistance / provide facilities that person may require",
                             "outcome": "Imprisonment",
                             "sentence-type": "SDS (Standard Determinate Sentence)",
@@ -215,6 +308,8 @@ module.exports = {
         {
             appearances: [
                 {
+                    "hearingId": "hearing-005",
+
                     "court-case-ref": "T20250101",
                     "warrant-type": "Sentencing",
                     "overall-case-outcome": "Imprisonment",
@@ -233,6 +328,28 @@ module.exports = {
                     "total-sentence-length-months": "6",
                     "total-sentence-length-weeks": "0",
                     "total-sentence-length-days": "0",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-009",
+                            "documentType": "Sentencing warrant",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2025-01-11T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/sentencing-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-010",
+                            "documentType": "Prison court register",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2025-01-11T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "sentences": [
                         {
                             "count-number": "1",
@@ -242,7 +359,7 @@ module.exports = {
                             "offence-start-date-day": "14",
                             "offence-start-date-month": "11",
                             "offence-start-date-year": "2024",
-                            "offence-code": [ "AB13005" ],
+                            "offence-code": ["AB13005"],
                             "offence-name": "AB13005 - Fail to produce a record / document when required by an authorised person",
                             "outcome": "Imprisonment",
                             "sentence-type": "SDS (Standard Determinate Sentence)",
@@ -260,7 +377,7 @@ module.exports = {
                             "offence-start-date-day": "14",
                             "offence-start-date-month": "11",
                             "offence-start-date-year": "2024",
-                            "offence-code": [ "AB13004" ],
+                            "offence-code": ["AB13004"],
                             "offence-name": "AB13004 - Knowingly / recklessly give false / misleading information to an authorised person",
                             "outcome": "Imprisonment",
                             "sentence-type": "SDS (Standard Determinate Sentence)",
@@ -275,8 +392,11 @@ module.exports = {
             ]
         },
         {
-            "appearances": [{
-                    "court-case-ref": "63GD1757930",
+            "appearances": [
+                {
+                    "hearingId": "hearing-006",
+
+                    "court-case-ref": "63GD1757930-1",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
                     "next-court-date-set": "Yes",
@@ -289,19 +409,40 @@ module.exports = {
                     "next-court-date-month": "10",
                     "next-court-date-year": "2024",
                     "next-court-name": "Manchester MC",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-011",
+                            "documentType": "Remand warrant",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-12T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-930.pdf"
+                        },
+                        {
+                            "documentId": "doc-012",
+                            "documentType": "Prison court register",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-12T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Evans_Remand_PCR_930.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "05",
                             "offence-start-date-month": "10",
                             "offence-start-date-year": "2024",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CL77001"
-                            ],
+                            "offence-code": ["CL77001"],
                             "offence-name": "CL77001 - Use violence to secure entry to premises",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -310,12 +451,10 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "TH68023"
-                            ],
+                            "offence-code": ["TH68023"],
                             "offence-name": "TH68023 - Robbery",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -324,17 +463,18 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CJ88001"
-                            ],
+                            "offence-code": ["CJ88001"],
                             "offence-name": "CJ88001 - Common assault",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         }
                     ]
                 },
+
                 {
-                    "court-case-ref": "63GD1757930",
+                    "hearingId": "hearing-007",
+
+                    "court-case-ref": "63GD1757930-1",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
                     "next-court-date-set": "Yes",
@@ -347,19 +487,40 @@ module.exports = {
                     "next-court-date-month": "10",
                     "next-court-date-year": "2024",
                     "next-court-name": "Manchester Crown Court",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-013",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-15T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-930.pdf"
+                        },
+                        {
+                            "documentId": "doc-014",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-15T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Evans_Remand_PCR_930.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "05",
                             "offence-start-date-month": "10",
                             "offence-start-date-year": "2024",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CL77001"
-                            ],
+                            "offence-code": ["CL77001"],
                             "offence-name": "CL77001 - Use violence to secure entry to premises",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -368,12 +529,10 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "TH68023"
-                            ],
+                            "offence-code": ["TH68023"],
                             "offence-name": "TH68023 - Robbery",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -382,17 +541,18 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CJ88001"
-                            ],
+                            "offence-code": ["CJ88001"],
                             "offence-name": "CJ88001 - Common assault",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         }
                     ]
                 },
+
                 {
-                    "court-case-ref": "63GD1757930",
+                    "hearingId": "hearing-008",
+
+                    "court-case-ref": "63GD1757930-1",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
                     "next-court-date-set": "Yes",
@@ -405,19 +565,40 @@ module.exports = {
                     "next-court-date-month": "10",
                     "next-court-date-year": "2024",
                     "next-court-name": "Manchester Crown Court",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-015",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-16T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-930.pdf"
+                        },
+                        {
+                            "documentId": "doc-016",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-16T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Evans_Remand_PCR_930.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "05",
                             "offence-start-date-month": "10",
                             "offence-start-date-year": "2024",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CL77001"
-                            ],
+                            "offence-code": ["CL77001"],
                             "offence-name": "CL77001 - Use violence to secure entry to premises",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -426,12 +607,10 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "TH68023"
-                            ],
+                            "offence-code": ["TH68023"],
                             "offence-name": "TH68023 - Robbery",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -440,17 +619,17 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CJ88001"
-                            ],
+                            "offence-code": ["CJ88001"],
                             "offence-name": "CJ88001 - Common assault",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         }
                     ]
                 },
+
                 {
-                    "court-case-ref": "63GD1757930",
+                    "hearingId": "hearing-009",
+                    "court-case-ref": "63GD1757930-1",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
                     "next-court-date-set": "Yes",
@@ -463,19 +642,40 @@ module.exports = {
                     "next-court-date-month": "10",
                     "next-court-date-year": "2024",
                     "next-court-name": "Manchester Crown Court",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-017",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-18T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-930.pdf"
+                        },
+                        {
+                            "documentId": "doc-018",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-18T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Evans_Remand_PCR_930.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "05",
                             "offence-start-date-month": "10",
                             "offence-start-date-year": "2024",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CL77001"
-                            ],
+                            "offence-code": ["CL77001"],
                             "offence-name": "CL77001 - Use violence to secure entry to premises",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -484,12 +684,10 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "TH68023"
-                            ],
+                            "offence-code": ["TH68023"],
                             "offence-name": "TH68023 - Robbery",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -498,77 +696,99 @@ module.exports = {
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CJ88001"
-                            ],
+                            "offence-code": ["CJ88001"],
                             "offence-name": "CJ88001 - Common assault",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         }
                     ]
                 },
+
                 {
-                    "court-case-ref": "63GD1757930",
+                    "hearingId": "hearing-010",
+
+                    "court-case-ref": "63GD1757930-1",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
                     "next-court-date-set": "Yes",
                     "next-hearing-type": "Court appearance",
                     "warrant-date-day": "18",
-                    "warrant-date-month": "10",
-                    "warrant-date-year": "2024",
+                    "warrant-date-month": "05",
+                    "warrant-date-year": "2026",
                     "court-name": "Manchester MC",
                     "next-court-date-day": "24",
                     "next-court-date-month": "10",
-                    "next-court-date-year": "2024",
+                    "next-court-date-year": "2026",
                     "next-court-name": "Manchester Crown Court",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-019",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-19T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-930.pdf"
+                        },
+                        {
+                            "documentId": "doc-020",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-19T09:00",
+                            "isNew": false,
+                            "documentLink": "/public/documents/Evans_Remand_PCR_930.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "05",
-                            "offence-start-date-month": "10",
-                            "offence-start-date-year": "2024",
+                            "offence-start-date-month": "01",
+                            "offence-start-date-year": "2026",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CL77001"
-                            ],
+                            "offence-code": ["CL77001"],
                             "offence-name": "CL77001 - Use violence to secure entry to premises",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
-                            "offence-start-date-month": "10",
-                            "offence-start-date-year": "2024",
+                            "offence-start-date-month": "01",
+                            "offence-start-date-year": "2026",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "TH68023"
-                            ],
+                            "offence-code": ["TH68023"],
                             "offence-name": "TH68023 - Robbery",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
-                            "offence-start-date-month": "10",
-                            "offence-start-date-year": "2024",
+                            "offence-start-date-month": "01",
+                            "offence-start-date-year": "2026",
                             "offence-end-date-day": "",
                             "offence-end-date-month": "",
                             "offence-end-date-year": "",
-                            "offence-code": [
-                                "CJ88001"
-                            ],
+                            "offence-code": ["CJ88001"],
                             "offence-name": "CJ88001 - Common assault",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         }
                     ]
                 }
+
             ]
         },
         {
-            "appearances": [{
+            "appearances": [
+                {
+                    "hearingId": "hearing-011",
+
                     "court-case-ref": "72KJ8492165",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
@@ -577,7 +797,30 @@ module.exports = {
                     "warrant-date-month": "10",
                     "warrant-date-year": "2024",
                     "court-name": "Manchester MC",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-021",
+                            "documentType": "Remand warrant",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-18T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-022",
+                            "documentType": "Prison court register",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-18T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "05",
                             "offence-start-date-month": "10",
                             "offence-start-date-year": "2024",
@@ -589,7 +832,7 @@ module.exports = {
                             ],
                             "offence-name": "CL77001 - Use violence to secure entry to premises",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -603,7 +846,7 @@ module.exports = {
                             ],
                             "offence-name": "TH68023 - Robbery",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         },
                         {
                             "offence-start-date-day": "05",
@@ -617,14 +860,17 @@ module.exports = {
                             ],
                             "offence-name": "CJ88001 - Common assault",
                             "outcome": "Remanded in custody",
-                            "status" : ""
+                            "status": ""
                         }
                     ]
                 }
-                ]
+            ]
         },
         {
-            "appearances": [{
+            "appearances": [
+                {
+                    "hearingId": "hearing-012",
+
                     "court-case-ref": "T20223256",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
@@ -637,7 +883,30 @@ module.exports = {
                     "warrant-date-month": "10",
                     "warrant-date-year": "2024",
                     "court-name": "Manchester MC",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-023",
+                            "documentType": "Remand warrant",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-02T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-024",
+                            "documentType": "Prison court register",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-02T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "25",
                             "offence-start-date-month": "09",
                             "offence-start-date-year": "2024",
@@ -648,7 +917,7 @@ module.exports = {
                                 "CJ88001"
                             ],
                             "offence-name": "CJ88001 - Common assault",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         },
                         {
                             "offence-start-date-day": "25",
@@ -661,26 +930,50 @@ module.exports = {
                                 "TH68033A"
                             ],
                             "offence-name": "TH68033A - Attempt burglary other than dwelling - with intent to commit damage",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-013",
+
                     "court-case-ref": "T20223256",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
-                    "next-court-date-set": "No",
+                    "next-court-date-set": "Yes",
                     "warrant-date-day": "02",
                     "warrant-date-month": "10",
                     "warrant-date-year": "2024",
                     "court-name": "Manchester Crown Court (Crown Square)",
-                    "next-court-date-set": "Yes",
                     "next-court-date-day": "05",
                     "next-court-date-month": "10",
                     "next-court-date-year": "2024",
                     "next-court-name": "Manchester Crown Court (Crown Square)",
-                    "documents": ["Remand warrant"],
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-025",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-03T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-026",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-03T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "25",
                             "offence-start-date-month": "09",
                             "offence-start-date-year": "2024",
@@ -691,7 +984,7 @@ module.exports = {
                                 "CJ88001"
                             ],
                             "offence-name": "CJ88001 - Common assault",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         },
                         {
                             "offence-start-date-day": "25",
@@ -704,11 +997,14 @@ module.exports = {
                                 "TH68033A"
                             ],
                             "offence-name": "TH68033A - Attempt burglary other than dwelling - with intent to commit damage",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-014",
+
                     "court-case-ref": "T20223256",
                     "warrant-type": "Sentencing",
                     "overall-case-outcome": "Imprisonment",
@@ -724,11 +1020,34 @@ module.exports = {
                     "overall-sentence-length-months": "0",
                     "overall-sentence-length-weeks": "0",
                     "overall-sentence-length-days": "0",
-                    "total-sentence-length-years" : "4",
-                    "total-sentence-length-months" : "0",
-                    "total-sentence-length-weeks" : "0",
-                    "total-sentence-length-days" : "0",
-                    "sentences": [{
+                    "total-sentence-length-years": "4",
+                    "total-sentence-length-months": "0",
+                    "total-sentence-length-weeks": "0",
+                    "total-sentence-length-days": "0",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-027",
+                            "documentType": "Sentencing warrant",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-06T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/sentencing-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-028",
+                            "documentType": "Prison court register",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-06T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
+                    "sentences": [
+                        {
                             "count-number": "1",
                             "conviction-date-day": "20",
                             "conviction-date-month": "03",
@@ -779,8 +1098,11 @@ module.exports = {
             ]
         },
         {
-            "appearances": [{
-                    "court-case-ref": "1234567",
+            "appearances": [
+                {
+                    "hearingId": "hearing-015",
+
+                    "court-case-ref": "GT4593GT543",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
                     "next-court-date-set": "Yes",
@@ -792,7 +1114,30 @@ module.exports = {
                     "warrant-date-month": "10",
                     "warrant-date-year": "2024",
                     "court-name": "Manchester MC",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-029",
+                            "documentType": "Remand warrant",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-02T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-030",
+                            "documentType": "Prison court register",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-02T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "25",
                             "offence-start-date-month": "09",
                             "offence-start-date-year": "2024",
@@ -803,7 +1148,7 @@ module.exports = {
                                 "CJ88001"
                             ],
                             "offence-name": "CJ88001 - Common assault",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         },
                         {
                             "offence-start-date-day": "25",
@@ -816,25 +1161,50 @@ module.exports = {
                                 "TH68033A"
                             ],
                             "offence-name": "TH68033A - Attempt burglary other than dwelling - with intent to commit damage",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         }
                     ]
                 },
+
                 {
-                    "court-case-ref": "1234567",
+                    "hearingId": "hearing-016",
+
+                    "court-case-ref": "DWY59485",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Remanded in custody",
-                    "next-court-date-set": "No",
+                    "next-court-date-set": "Yes",
                     "warrant-date-day": "02",
                     "warrant-date-month": "10",
                     "warrant-date-year": "2024",
                     "court-name": "Manchester Crown Court (Crown Square)",
-                    "next-court-date-set": "Yes",
                     "next-court-date-day": "05",
                     "next-court-date-month": "10",
                     "next-court-date-year": "2024",
                     "next-court-name": "Manchester Crown Court (Crown Square)",
-                    "offences": [{
+
+                    "documents": [
+                        {
+                            "documentId": "doc-031",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-03T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-032",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2024-10-03T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
+                    "offences": [
+                        {
                             "offence-start-date-day": "25",
                             "offence-start-date-month": "09",
                             "offence-start-date-year": "2024",
@@ -845,7 +1215,7 @@ module.exports = {
                                 "CJ88001"
                             ],
                             "offence-name": "CJ88001 - Common assault",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         },
                         {
                             "offence-start-date-day": "25",
@@ -858,7 +1228,7 @@ module.exports = {
                                 "TH68033A"
                             ],
                             "offence-name": "TH68033A - Attempt burglary other than dwelling - with intent to commit damage",
-                            "outcome": "Remand in custody",
+                            "outcome": "Remand in custody"
                         }
                     ]
                 }
@@ -867,6 +1237,8 @@ module.exports = {
         {
             appearances: [
                 {
+                    "hearingId": "hearing-017",
+
                     "court-case-ref": "T20207250",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Commit to Crown Court for trial in custody",
@@ -880,6 +1252,28 @@ module.exports = {
                     "next-court-time": "10:00",
                     "next-court-name": "Northampton Crown Court",
                     "court-name": "Northampton Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-033",
+                            "documentType": "Remand warrant",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-10-28T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-034",
+                            "documentType": "Prison court register",
+                            "hearingType": "First hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-10-28T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "05",
@@ -894,7 +1288,10 @@ module.exports = {
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-018",
+
                     "court-case-ref": "T20207250",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Commit to Crown Court for trial in custody",
@@ -908,6 +1305,28 @@ module.exports = {
                     "next-court-time": "10:00",
                     "next-court-name": "Northampton Crown Court",
                     "court-name": "Northampton Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-035",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-10-29T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-036",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-10-29T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "05",
@@ -922,7 +1341,10 @@ module.exports = {
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-019",
+
                     "court-case-ref": "T20207250",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Commit to Crown Court for trial in custody",
@@ -936,6 +1358,28 @@ module.exports = {
                     "next-court-time": "10:00",
                     "next-court-name": "Northampton Crown Court",
                     "court-name": "Northampton Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-037",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-05T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-038",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-05T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "05",
@@ -950,7 +1394,10 @@ module.exports = {
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-020",
+
                     "court-case-ref": "T20207250",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Commit to Crown Court for trial in custody",
@@ -964,6 +1411,28 @@ module.exports = {
                     "next-court-time": "10:00",
                     "next-court-name": "Northampton Crown Court",
                     "court-name": "Northampton Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-039",
+                            "documentType": "Remand warrant",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-12T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/remand-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-040",
+                            "documentType": "Prison court register",
+                            "hearingType": "Bail hearing",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-12T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "05",
@@ -978,7 +1447,10 @@ module.exports = {
                         }
                     ]
                 },
+
                 {
+                    "hearingId": "hearing-021",
+
                     "court-case-ref": "T20207250",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Commit to Crown Court for Sentence",
@@ -992,6 +1464,28 @@ module.exports = {
                     "next-court-time": "10:00",
                     "next-court-name": "Northampton Crown Court",
                     "court-name": "Northampton Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-041",
+                            "documentType": "Sentencing warrant",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-19T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/sentencing-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-042",
+                            "documentType": "Prison court register",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-19T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "05",
@@ -1011,19 +1505,45 @@ module.exports = {
         {
             appearances: [
                 {
-                    "court-case-ref": "T20210182",
+                    "hearingId": "hearing-022",
+
+                    "court-case-ref": "Not entered",
                     "warrant-type": "Remand",
                     "overall-case-outcome": "Commit to Crown Court for Sentence",
                     "warrant-date-day": "15",
                     "warrant-date-month": "11",
                     "warrant-date-year": "2021",
+
                     "next-court-date-set": "Yes",
                     "next-court-date-day": "21",
                     "next-court-date-month": "12",
                     "next-court-date-year": "2021",
                     "next-court-time": "10:00",
                     "next-court-name": "Northampton Crown Court",
+
                     "court-name": "Northampton Crown Court",
+
+                    "documents": [
+                        {
+                            "documentId": "doc-043",
+                            "documentType": "Sentencing warrant",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-16T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/sentencing-warrant.pdf"
+                        },
+                        {
+                            "documentId": "doc-044",
+                            "documentType": "Prison court register",
+                            "hearingType": "Trial",
+                            "source": "Court cases",
+                            "dateAdded": "2021-11-16T09:00",
+                            "isNew": false,
+                            "documentLink": "/documents/prison-court-register.pdf"
+                        }
+                    ],
+
                     "offences": [
                         {
                             "offence-start-date-day": "01",
@@ -1060,6 +1580,109 @@ module.exports = {
                     ]
                 }
             ]
+        },
+
+    ],
+    commonPlatformDocuments: [
+        {
+            documentId: "cp-001",
+            documentType: "Sentencing warrant",
+            hearingType: "Sentencing",
+            source: "Common Platform",
+
+            courtCaseRef: "63GD1757930",
+            courtName: "Manchester Crown Court",
+
+            hearingDate: "24/10/2026",
+            dateAdded: "2026-10-24T09:15",
+
+            isNew: true,
+
+            documentLink: "/public/documents/Evans-Warrant-for-Custodial-Sentence-930.pdf"
+        },
+
+        {
+            documentId: "cp-002",
+            documentType: "Prison court register",
+            hearingType: "Sentencing",
+            source: "Common Platform",
+
+            courtCaseRef: "63GD1757930",
+            courtName: "Manchester Crown Court",
+
+            hearingDate: "24/10/2026",
+            dateAdded: "2026-10-24T09:15",
+
+            isNew: true,
+
+            documentLink: "/public/documents/Evans_Sentencing_PCR_930.pdf"
+        },
+        {
+            documentId: "cp-003",
+            documentType: "Sentencing warrant",
+            hearingType: "Sentencing",
+            source: "Common Platform",
+
+            courtCaseRef: "T20250102",
+            courtName: "Leeds Crown Court ",
+
+            hearingDate: "08/09/2026",
+            dateAdded: "2026-09-08T09:15",
+
+            isNew: true,
+
+            documentLink: "#"
+        },
+
+        {
+            documentId: "cp-004",
+            documentType: "Prison court register",
+            hearingType: "Sentencing",
+            source: "Common Platform",
+
+            courtCaseRef: "T20250102",
+            courtName: "Leeds Crown Court",
+
+            hearingDate: "08/09/2026",
+            dateAdded: "2026-09-08T09:15",
+
+            isNew: true,
+
+            documentLink: "#"
+        },
+        {
+        documentId: "cp-005",
+        documentType: "Remand warrant",
+        hearingType: "Remand",
+        source: "Common Platform",
+
+        courtCaseRef: "T20250103",
+        courtName: "Sheffield Crown Court",
+
+        hearingDate: "29/10/2026",
+        dateAdded: "2026-10-29T09:15",
+
+        isNew: true,
+        hidden: true,
+
+        documentLink: "/public/documents/Remand-Warrant-Evans-Daryl-103.pdf"
+        },
+        {
+        documentId: "cp-006",
+        documentType: "Prison court register",
+        hearingType: "Remand",
+        source: "Common Platform",
+
+        courtCaseRef: "T20250103",
+        courtName: "Sheffield Crown Court",
+
+        hearingDate: "29/10/2026",
+        dateAdded: "2026-10-29T09:15",
+
+        isNew: true,
+        hidden: true,
+
+        documentLink: "/public/documents/Evans_Remand_PCR_T20250103.pdf"
         }
     ]
 };
