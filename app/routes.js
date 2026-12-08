@@ -973,27 +973,6 @@ router.get("/:prototypeVersion/update-appearance", function (req, res) {
   res.redirect(`/${prototypeVersion}/court-cases/appearance-detail`);
 });
 
-router.get('/:prototypeVersion/autopop-hearing-review', function(req, res) {
-  const prototypeVersion = req.params.prototypeVersion
-
-const courtCaseIndex =
-  req.session.data.courtCases.length - 1;
-
-req.session.data.courtCaseIndex =
-  courtCaseIndex;
-
-req.session.data.appearanceIndex = 0;
-
-req.session.data.appearance =
-  req.session.data.courtCases[courtCaseIndex]
-    .appearances[0];
-
-
-  return res.redirect(
-    `/${prototypeVersion}/court-cases/autopop-review-case`
-  )
-})
-
 router.get("/:prototypeVersion/delete-court-case", function (req, res) {
   const prototypeVersion = req.params.prototypeVersion;
   const index = req.query.index;
@@ -1001,14 +980,15 @@ router.get("/:prototypeVersion/delete-court-case", function (req, res) {
   res.redirect(`/${prototypeVersion}/court-cases/court-cases-standalone`);
 });
 
-// v27 & 30 and 31_1 Quick start entry point with auto-populated data
+// v27 Quick start entry point with auto-populated data
 router.get("/:prototypeVersion/quick-start-entry", function (req, res) {
   const prototypeVersion = req.params.prototypeVersion;
   
- // Only allow v27 and v30 and v31_1
-if (prototypeVersion !== "27" && prototypeVersion !== "30" && prototypeVersion !== "31_1" && prototypeVersion !== "31_2" && prototypeVersion !== "31_3") {
-  return res.redirect(`/${prototypeVersion}/court-cases/confirm-exit`);
-}
+  // Only allow v27
+  if (prototypeVersion !== "27") {
+    return res.redirect(`/${prototypeVersion}/court-cases/confirm-exit`);
+  }
+
   // Clear existing session data
   delete req.session.data.courtCaseIndex;
   delete req.session.data.courtCase;
@@ -1026,7 +1006,7 @@ if (prototypeVersion !== "27" && prototypeVersion !== "30" && prototypeVersion !
   req.session.data.route = "new-court-case";
 
   // Pre-populate with dummy API data
-  req.session.data.warrantType = "Sentencing";
+  req.session.data.warrantType = "Remand";
   
   // Initialize court case and appearance objects
   req.session.data.courtCase = {
@@ -1034,100 +1014,27 @@ if (prototypeVersion !== "27" && prototypeVersion !== "30" && prototypeVersion !
     appearances: []
   };
 
-  req.session.data.appearance =    {
-                    "hearingId": "hearing-003",
-                    "hidden": true,
+  req.session.data.appearance = {
+    "warrant-type": "Remand",
+    "court-case-ref": ["CARE-123456"],
+    "warrant-date-day": "01",
+    "warrant-date-month": "04",
+    "warrant-date-year": "2026",
+    "court-name": "Crown Court",
+    "overall-case-outcome-apply-all": "required",
+    offences: []
+  };
 
-                    "court-case-ref": "T20250103",
-                    "warrant-type": "Remand",
-                    "overall-case-outcome": "Remanded in custody",
-
-                    "next-court-date-set": "Yes",
-                    "next-hearing-type": "Court appearance",
- 
-
-                    "warrant-date-day": "29",
-                    "warrant-date-month": "10",
-                    "warrant-date-year": "2026",
-
-                    "court-name": "Sheffield Crown Court",
-
-                    "next-court-date-day": "12",
-                    "next-court-date-month": "11",
-                    "next-court-date-year": "2026",
-                    "next-court-time": "11:00",
-                    "next-court-name": "Sheffield Crown Court",
- 
-
-                    "documents": [
-                        {
-                            "documentId": "doc-005",
-                            "documentType": "Remand warrant",
-                            "hearingType": "Bail hearing",
-                            "source": "Common Platform",
-                            "dateAdded": "2025-10-29T09:00",
-                            "isNew": false,
-                            "documentLink": "/public/documents/Remand-Warrant-Evans-Daryl-103.pdf"
-                        },
-                        {
-                            "documentId": "doc-006",
-                            "documentType": "Prison court register",
-                            "hearingType": "Bail hearing",
-                            "source": "Common Platform",
-                            "dateAdded": "2025-10-29T09:00",
-                            "isNew": false,
-                            "documentLink": "/public/documents/Evans_Remand_PCR_T20250103.pdf"
-                            }
-                    ],
-
-                    "offences": [
-                        {
-                            "offence-start-date-day": "01",
-                            "offence-start-date-month": "01",
-                            "offence-start-date-year": "2026",
-                            "offence-end-date-day": "",
-                            "offence-end-date-month": "",
-                            "offence-end-date-year": "",
-                            "offence-code": ["AB06001"],
-                            "offence-name": "AB06001 - Obstruct person acting in execution of the regulations",
-                            "outcome": "Remanded in custody",
-                            "status": ""
-                        },
-                        {
-                            "offence-start-date-day": "01",
-                            "offence-start-date-month": "01",
-                            "offence-start-date-year": "2026",
-                            "offence-end-date-day": "",
-                            "offence-end-date-month": "",
-                            "offence-end-date-year": "",
-                            "offence-code": ["AB13001"],
-                            "offence-name": "AB13001 - Fail to comply with an animal by-product requirement",
-                            "outcome": "Remanded in custody",
-                            "status": ""
-                        }
-                    ],
-
-                    "sentences": []
-                };
-
-req.session.data.courtCase.appearances.push(
-  req.session.data.appearance
-);
-
-// Add to court cases
-req.session.data.courtCases.push(
-  req.session.data.courtCase
-);
-
-req.session.data.courtCaseIndex =
-  req.session.data.courtCases.length - 1;
+  // Add to court cases
+  req.session.data.courtCases.push(req.session.data.courtCase);
+  req.session.data.courtCaseIndex = req.session.data.courtCases.length - 1;
 
   // Do NOT mark appearance details as complete - show "Partially complete" instead
   req.session.data.appearanceDetailsComplete = 0;
   req.session.data.appearanceDetailsStarted = 0;
   req.session.data.edit = "false";
 
-  // Redirect to check document screen
+  // Redirect to task-list
   return res.redirect(`/${prototypeVersion}/court-cases/add-a-court-case/task-list?entryMode=api-pre-populated`);
 });
 
@@ -1672,13 +1579,10 @@ router.post("/:prototypeVersion/persist-appearance", function (req, res) {
       `/${prototypeVersion}/court-cases/add-a-court-appearance/check-answers`
     );
   } else if (route == "add-a-court-case") {
-    // Mark remand warrant task as viewed for v27, 30 and 31_1
-   if (
-  (prototypeVersion === "27" || prototypeVersion === "30" || prototypeVersion === "31_1" || prototypeVersion === "31_2" || prototypeVersion === "31_3") &&
-  req.session.data.tasks
-) {
-  req.session.data.tasks.remandWarrantViewed = true;
-}
+    // Mark remand warrant task as viewed for v27
+    if (prototypeVersion === "27" && req.session.data.tasks) {
+      req.session.data.tasks.remandWarrantViewed = true;
+    }
     return res.redirect(
       `/${prototypeVersion}/court-cases/add-a-court-case/confirmation`
     );
@@ -1729,13 +1633,9 @@ router.post("/:prototypeVersion/persist-appearance", function (req, res) {
     }
     if (req.query.appearanceComplete == "true") {
       // Mark remand warrant task as viewed for v27 if in quick-start flow
-     if (
-  ["27", "30", "31_1", "31_2", "31_3"].includes(prototypeVersion) &&
-  req.session.data.tasks &&
-  req.session.data.entryMode === "api-pre-populated"
-) {
-  req.session.data.tasks.remandWarrantViewed = true;
-}
+      if (prototypeVersion === "27" && req.session.data.tasks && req.session.data.entryMode === "api-pre-populated") {
+        req.session.data.tasks.remandWarrantViewed = true;
+      }
       return res.redirect(
         `/${prototypeVersion}/court-cases/add-a-court-appearance/confirmation`
       );
@@ -4131,20 +4031,20 @@ router.get("/:prototypeVersion/launch-prototype", function (req, res) {
     req.session.data = JSON.parse(JSON.stringify(sessionData));
     req.session.data.prototypeVersion = prototypeVersion;
     
-// Initialize task tracking for v27 and v30 and v31_1
-if (["27", "30", "31_1", "31_2", "31_3"].includes(prototypeVersion)) {
-  req.session.data.taskStateSeed = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  req.session.data.tasks = {
-    remandWarrantViewed: false,
-    newDocumentsCount: 2, // Currently 2 documents have "New" tag
-    docsViewed: []
-  };
-}
+    // Initialize task tracking for v27
+    if (prototypeVersion === "27") {
+      req.session.data.taskStateSeed = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      req.session.data.tasks = {
+        remandWarrantViewed: false,
+        newDocumentsCount: 2,  // Currently 2 documents have "New" tag
+        docsViewed: []
+      };
+    }
     
     console.log(
       `Launching prototype version: ${prototypeVersion} with dataset: ${dataset}`
     );
-    if (prototypeVersion === "27" || prototypeVersion === "30" || prototypeVersion === "31_1" || prototypeVersion === "31_2"|| prototypeVersion === "31_3") {
+    if (prototypeVersion === "27") {
       res.redirect(`/${prototypeVersion}/overview.html`);
     } else if (prototypeVersion === "28") {
       const destination = req.query.destination || 'overview';
@@ -4156,603 +4056,25 @@ if (["27", "30", "31_1", "31_2", "31_3"].includes(prototypeVersion)) {
 });
 
 // v27 Document viewing - decrements task count and opens the document
-router.get('/:prototypeVersion/documents', (req, res) => {
-  const prototypeVersion = req.params.prototypeVersion
-
-  const courtCases =
-    req.session.data.courtCases || []
-
-  const commonPlatformDocuments =
-    req.session.data.commonPlatformDocuments || []
-
-  const docsViewed = (
-    req.session.data.tasks?.docsViewed || []
-  ).map(String)
-
-  let documents = []
-
-  function formatDocumentDateTime(value) {
-    if (!value) {
-      return 'Not entered'
-    }
-
-    const date = new Date(value)
-
-    if (Number.isNaN(date.getTime())) {
-      return value
-    }
-
-    const day =
-      String(date.getDate()).padStart(2, '0')
-
-    const month =
-      String(date.getMonth() + 1).padStart(2, '0')
-
-    const year =
-      date.getFullYear()
-
-    const hours =
-      String(date.getHours()).padStart(2, '0')
-
-    const minutes =
-      String(date.getMinutes()).padStart(2, '0')
-
-    return `${day}/${month}/${year} at ${hours}:${minutes}`
-  }
-
-  /*
-   * Read the Showing filter.
-   */
-  const showing =
-    req.query.showing === 'new'
-      ? 'new'
-      : 'all'
-
-  /*
-   * Read and normalise the Case reference filters.
-   */
-  let selectedCaseReferences =
-    req.query.caseReference || []
-
-  if (!Array.isArray(selectedCaseReferences)) {
-    selectedCaseReferences = [
-      selectedCaseReferences
-    ]
-  }
-
-  selectedCaseReferences =
-    selectedCaseReferences
-      .map(caseReference =>
-        String(caseReference).trim()
-      )
-      .filter(caseReference =>
-        caseReference !== '' &&
-        caseReference !== '_unchecked'
-      )
-
-  /*
-   * Select All case references by default.
-   */
-  if (selectedCaseReferences.length === 0) {
-    selectedCaseReferences = ['all']
-  }
-
-  /*
-   * If All case references is submitted alongside another
-   * option, remove All case references.
-   */
-  if (
-    selectedCaseReferences.includes('all') &&
-    selectedCaseReferences.length > 1
-  ) {
-    selectedCaseReferences =
-      selectedCaseReferences.filter(
-        caseReference =>
-          caseReference !== 'all'
-      )
-  }
-
-  /*
-   * Read the active sort order.
-   */
-  const sort =
-    req.query.sort === 'oldest'
-      ? 'oldest'
-      : 'most-recent'
-
-  /*
-   * Read the current page.
-   */
-  const pageSize = 10
-
-  let currentPage =
-    parseInt(req.query.page || '1', 10)
-
-  if (
-    Number.isNaN(currentPage) ||
-    currentPage < 1
-  ) {
-    currentPage = 1
-  }
-
-  /*
-   * Add Court Cases documents.
-   */
-  courtCases.forEach((courtCase, courtCaseIndex) => {
-  const appearances = courtCase.appearances || [];
-
-  appearances.forEach(appearance => {
-    const appearanceDocuments = appearance.documents || [];
-
-    appearanceDocuments.forEach(document => {
-
-      documents.push({
-        ...document,
-
-        source: document.source || 'Court cases',
-
-        documentLink: document.documentLink,
-
-        caseReference:
-          appearance['court-case-ref'] || 'Not entered',
-
-        courtName:
-          appearance['court-name'],
-
-        hearingType:
-          document.hearingType,
-
-        hearingId:
-          appearance.hearingId,
-
-        hearingDate:
-          `${appearance['warrant-date-day']}/` +
-          `${appearance['warrant-date-month']}/` +
-          `${appearance['warrant-date-year']}`,
-
-        courtCaseIndex,
-
-        dateAddedDisplay:
-          formatDocumentDateTime(document.dateAdded),
-
-        /*
-         * Court Cases documents cannot be new.
-         */
-        isCurrentlyNew: false
-      });
-
-    });
-  });
-});
-
-  /*
-   * Add standalone Common Platform documents.
-   */
-  documents.push(
-    ...commonPlatformDocuments.map(
-      document => ({
-        ...document,
-
-        source: 'Common Platform',
-
-        caseReference:
-          document.courtCaseRef ||
-          'Not entered',
-
-        courtName:
-          document.courtName,
-
-        dateAddedDisplay:
-          formatDocumentDateTime(
-            document.dateAdded
-          ),
-
-        /*
-         * Common Platform documents remain new until opened.
-         */
-        isCurrentlyNew:
-          document.isNew === true &&
-          !docsViewed.includes(
-            String(document.documentId)
-          )
-      })
-    )
-  )
-
-  /*
-   * Build Case reference filter options from the complete
-   * list before filtering and pagination.
-   */
-  const hasDocumentsWithoutCaseReference =
-    documents.some(document =>
-      document.caseReference ===
-      'Not entered'
-    )
-
-  const caseReferences = [
-    ...new Set(
-      documents
-        .map(document =>
-          document.caseReference
-        )
-        .filter(caseReference =>
-          caseReference &&
-          caseReference !==
-            'Not entered'
-        )
-    )
-  ].sort(
-    (firstReference, secondReference) =>
-      firstReference.localeCompare(
-        secondReference
-      )
-  )
-
-  /*
-   * Apply the New documents filter.
-   */
-  if (showing === 'new') {
-    documents = documents.filter(
-      document =>
-        document.source ===
-          'Common Platform' &&
-        document.isCurrentlyNew === true
-    )
-  }
-
-  /*
-   * Apply the Case reference filters.
-   */
-  const allCaseReferencesSelected =
-    selectedCaseReferences.includes('all')
-
-  if (!allCaseReferencesSelected) {
-    const noCaseReferenceSelected =
-      selectedCaseReferences.includes(
-        'no-case-reference'
-      )
-
-    const specificCaseReferences =
-      selectedCaseReferences.filter(
-        caseReference =>
-          caseReference !==
-          'no-case-reference'
-      )
-
-    documents = documents.filter(
-      document => {
-        const documentCaseReference =
-          String(
-            document.caseReference || ''
-          ).trim()
-
-        const matchesNoCaseReference =
-          noCaseReferenceSelected &&
-          documentCaseReference ===
-            'Not entered'
-
-        const matchesSpecificCaseReference =
-          specificCaseReferences.includes(
-            documentCaseReference
-          )
-
-        return (
-          matchesNoCaseReference ||
-          matchesSpecificCaseReference
-        )
-      }
-    )
-  }
-
-  /*
-   * Sort after filtering and before pagination.
-   */
-  documents.sort(
-    (firstDocument, secondDocument) => {
-      const firstDate =
-        new Date(firstDocument.dateAdded)
-
-      const secondDate =
-        new Date(secondDocument.dateAdded)
-
-      if (sort === 'oldest') {
-        return firstDate - secondDate
-      }
-
-      return secondDate - firstDate
-    }
-  )
-
-  /*
-   * Calculate pagination.
-   */
-  const totalDocuments =
-    documents.length
-
-  const totalPages =
-    Math.max(
-      1,
-      Math.ceil(
-        totalDocuments / pageSize
-      )
-    )
-
-  if (currentPage > totalPages) {
-    currentPage = totalPages
-  }
-
-  const pageStartIndex =
-    (currentPage - 1) * pageSize
-
-  const pageEndIndex =
-    pageStartIndex + pageSize
-
-  const paginatedDocuments =
-    documents.slice(
-      pageStartIndex,
-      pageEndIndex
-    )
-
-  const showingFrom =
-    totalDocuments === 0
-      ? 0
-      : pageStartIndex + 1
-
-  const showingTo =
-    Math.min(
-      pageEndIndex,
-      totalDocuments
-    )
-
-  const documentsPath =
-    `/${prototypeVersion}/documents`
-
-  /*
-   * Build links that preserve the current page,
-   * filters and sort order.
-   */
-  function buildDocumentsHref({
-    pageValue = currentPage,
-    sortValue = sort,
-    showingValue = showing,
-    caseReferenceValues =
-      selectedCaseReferences
-  } = {}) {
-    const query =
-      new URLSearchParams()
-
-    query.set(
-      'page',
-      String(pageValue)
-    )
-
-    query.set(
-      'sort',
-      sortValue
-    )
-
-    query.set(
-      'showing',
-      showingValue
-    )
-
-    const references =
-      caseReferenceValues.length > 0
-        ? caseReferenceValues
-        : ['all']
-
-    references.forEach(
-      caseReference => {
-        query.append(
-          'caseReference',
-          caseReference
-        )
-      }
-    )
-
-    return (
-      `${documentsPath}?` +
-      query.toString()
-    )
-  }
-
-  /*
-   * Build Clear filters link.
-   */
-  const clearFiltersHref =
-    buildDocumentsHref({
-      pageValue: 1,
-      sortValue: 'most-recent',
-      showingValue: 'all',
-      caseReferenceValues: ['all']
-    })
-
-  /*
-   * Build the selected Showing filter.
-   */
-  const selectedShowingFilter = {
-    value: showing,
-
-    label:
-      showing === 'new'
-        ? 'New documents'
-        : 'All documents',
-
-    removeHref:
-      buildDocumentsHref({
-        pageValue: 1,
-        showingValue: 'all'
-      })
-  }
-
-  /*
-   * Build the selected Case reference filters.
-   */
-  const selectedCaseReferenceFilters = []
-
-  if (
-    selectedCaseReferences.includes('all')
-  ) {
-    selectedCaseReferenceFilters.push({
-      value: 'all',
-      label: 'All case references',
-
-      removeHref:
-        buildDocumentsHref({
-          pageValue: 1,
-          caseReferenceValues: ['all']
-        })
-    })
-  } else {
-    selectedCaseReferences.forEach(
-      caseReference => {
-        const remainingCaseReferences =
-          selectedCaseReferences.filter(
-            selectedReference =>
-              selectedReference !==
-              caseReference
-          )
-
-        selectedCaseReferenceFilters.push({
-          value: caseReference,
-
-          label:
-            caseReference ===
-            'no-case-reference'
-              ? 'No case reference'
-              : caseReference,
-
-          removeHref:
-            buildDocumentsHref({
-              pageValue: 1,
-
-              caseReferenceValues:
-                remainingCaseReferences.length > 0
-                  ? remainingCaseReferences
-                  : ['all']
-            })
-        })
-      }
-    )
-  }
-
-  /*
-   * Build GOV.UK pagination items.
-   */
-  const pageNumbers = []
-
-  for (
-    let pageNumber = 1;
-    pageNumber <= totalPages;
-    pageNumber++
-  ) {
-    pageNumbers.push({
-      number: pageNumber,
-
-      href:
-        buildDocumentsHref({
-          pageValue: pageNumber
-        }),
-
-      current:
-        pageNumber === currentPage
-    })
-  }
-
-  const previousPageHref =
-    currentPage > 1
-      ? buildDocumentsHref({
-          pageValue:
-            currentPage - 1
-        })
-      : null
-
-  const nextPageHref =
-    currentPage < totalPages
-      ? buildDocumentsHref({
-          pageValue:
-            currentPage + 1
-        })
-      : null
-
-  console.log(
-    'Documents found:',
-    totalDocuments
-  )
-
-  console.log(
-    'Selected Showing filter:',
-    selectedShowingFilter
-  )
-
-  console.log(
-    'Selected Case reference filters:',
-    selectedCaseReferenceFilters
-  )
-
-  res.render(
-    `${prototypeVersion}/documents`,
-    {
-      /*
-       * Current page of document results.
-       */
-      documents:
-        paginatedDocuments,
-
-      /*
-       * Result count.
-       */
-      totalDocuments,
-      showingFrom,
-      showingTo,
-
-      /*
-       * Pagination.
-       */
-      currentPage,
-      totalPages,
-      pageNumbers,
-      previousPageHref,
-      nextPageHref,
-
-      /*
-       * Filters.
-       */
-      caseReferences,
-      hasDocumentsWithoutCaseReference,
-      selectedCaseReferences,
-      selectedShowingFilter,
-      selectedCaseReferenceFilters,
-      clearFiltersHref,
-      showing,
-
-      /*
-       * Sorting.
-       */
-      sort
-    }
-  )
-})
-
 router.get("/:prototypeVersion/mark-document-viewed", function (req, res) {
   const prototypeVersion = req.params.prototypeVersion;
-  const docId = req.query.docId || "";
-
-  // Only for v27, v30, v31_1, v31_2 and v31_3
-  if (
-    prototypeVersion !== "27" &&
-    prototypeVersion !== "30" &&
-    prototypeVersion !== "31_1" &&
-    prototypeVersion !== "31_2" &&
-    prototypeVersion !== "31_3"
-  ) {
-    return res.redirect(`/${prototypeVersion}/documents.html`);
+  const docId = req.query.docId || "0";
+  const documentPaths = {
+    "0": "/public/documents/remand-warrant-joe-bloggs.pdf",
+    "1": "/public/documents/court-register-city-of-london.pdf",
+  };
+  const fallbackPath = `/${prototypeVersion}/documents.html`;
+  const redirectTarget = documentPaths[docId] || fallbackPath;
+  
+  // Only for v27
+  if (prototypeVersion !== "27") {
+    return res.redirect(fallbackPath);
   }
 
   if (!req.session.data.tasks) {
     req.session.data.tasks = {
       remandWarrantViewed: false,
-      newDocumentsCount: 2,
+      newDocumentsCount: 0,
       docsViewed: []
     };
   }
@@ -4761,9 +4083,8 @@ router.get("/:prototypeVersion/mark-document-viewed", function (req, res) {
     req.session.data.tasks.docsViewed = [];
   }
 
-  const alreadyViewed =
-    req.session.data.tasks.docsViewed.includes(docId);
-
+  const alreadyViewed = req.session.data.tasks.docsViewed.includes(docId);
+  
   if (!alreadyViewed) {
     req.session.data.tasks.docsViewed.push(docId);
 
@@ -4771,36 +4092,9 @@ router.get("/:prototypeVersion/mark-document-viewed", function (req, res) {
       req.session.data.tasks.newDocumentsCount--;
     }
   }
-
-  // First look in appearance documents
-  let document = null;
-
-  if (
-    req.session.data.appearance &&
-    req.session.data.appearance.documents
-  ) {
-    document = req.session.data.appearance.documents.find(
-      doc => doc.documentId === docId
-    );
-  }
-
-  // Then look in Common Platform documents
-  if (
-    !document &&
-    req.session.data.commonPlatformDocuments
-  ) {
-    document = req.session.data.commonPlatformDocuments.find(
-      doc => doc.documentId === docId
-    );
-  }
-
-  if (!document || !document.documentLink) {
-    return res.redirect(`/${prototypeVersion}/documents.html`);
-  }
-
-  return res.redirect(document.documentLink);
+  
+  return res.redirect(redirectTarget);
 });
-
 
 router.get('/mark-as-new/:id', (req, res) => {
   const docId = req.params.id;
@@ -4808,7 +4102,7 @@ router.get('/mark-as-new/:id', (req, res) => {
   if (!req.session.data.tasks) {
     req.session.data.tasks = {
       remandWarrantViewed: false,
-      newDocumentsCount: 2,
+      newDocumentsCount: 0,
       docsViewed: []
     };
   }
